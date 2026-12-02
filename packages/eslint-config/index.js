@@ -78,7 +78,13 @@ const config = [
       // and object-property-newline rules.
       '@stylistic/list-style': [1, {
         singleLine: { spacing: 'never' },
-        overrides: { '{}': { singleLine: { spacing: 'always' } } }
+        overrides: {
+          '{}': { singleLine: { spacing: 'always' } },
+          // Keep allowing wrapped destructuring, e.g.
+          //   const { one, two,
+          //           three } = obj;
+          ObjectPattern: 'off'
+        }
       }],
       '@stylistic/max-len': [1, {
         code: 120,
