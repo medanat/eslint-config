@@ -1,9 +1,5 @@
-const {
-  one,
-  two,
-  three,
-  four
-} = require('./numbers');
+const { one, two, three,
+        four } = require('./numbers');
 
 one();
 two();
