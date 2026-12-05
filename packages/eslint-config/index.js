@@ -49,6 +49,9 @@ const config = [
       yoda: [1, 'never', { exceptRange: true }],
 
       /* @stylistic Issues */
+      '@stylistic/array-bracket-newline': [1, 'consistent'],
+      '@stylistic/array-bracket-spacing': [1, 'never'],
+      '@stylistic/array-element-newline': 0,
       '@stylistic/arrow-parens': [1, 'as-needed'],
       '@stylistic/arrow-spacing': 1,
       '@stylistic/block-spacing': 1,
@@ -59,7 +62,9 @@ const config = [
       '@stylistic/computed-property-spacing': 1,
       '@stylistic/dot-location': [1, 'property'],
       '@stylistic/eol-last': 1,
+      '@stylistic/function-call-argument-newline': [1, 'consistent'],
       '@stylistic/function-call-spacing': 1,
+      '@stylistic/function-paren-newline': [1, 'consistent'],
       '@stylistic/indent': [1, 2, {
         offsetTernaryExpressions: true,
         VariableDeclarator: { var: 2, let: 2, const: 3 },
@@ -72,20 +77,15 @@ const config = [
       '@stylistic/keyword-spacing': 1,
       '@stylistic/linebreak-style': [1, 'unix'],
       '@stylistic/lines-around-comment': [1, { allowBlockStart: true, ignorePattern: '@type|@param' }],
-      // Replaces the deprecated array-bracket-newline, array-bracket-spacing,
-      // array-element-newline, function-call-argument-newline,
-      // function-paren-newline, object-curly-newline, object-curly-spacing
-      // and object-property-newline rules.
-      '@stylistic/list-style': [1, {
-        singleLine: { spacing: 'never' },
-        overrides: {
-          '{}': { singleLine: { spacing: 'always' } },
-          // Keep allowing wrapped destructuring, e.g.
-          //   const { one, two,
-          //           three } = obj;
-          ObjectPattern: 'off'
-        }
-      }],
+      // @stylistic/list-style replaces the deprecated array-bracket-newline,
+      // array-bracket-spacing, array-element-newline,
+      // function-call-argument-newline, function-paren-newline,
+      // object-curly-newline, object-curly-spacing and object-property-newline
+      // rules, but cannot express styles we rely on: several properties on one
+      // line inside a wrapped object, and wrapping only the last call argument,
+      // e.g. renderIf(cond, (\n  <jsx />)). Keep the deprecated rules until
+      // list-style supports these or the rules are removed.
+      '@stylistic/list-style': 0,
       '@stylistic/max-len': [1, {
         code: 120,
         ignoreUrls: true,
@@ -103,6 +103,9 @@ const config = [
       '@stylistic/no-multiple-empty-lines': [1, { max: 1, maxEOF: 0, maxBOF: 0 }],
       '@stylistic/no-tabs': 1,
       '@stylistic/no-trailing-spaces': 1,
+      '@stylistic/object-curly-newline': [1, { consistent: true }],
+      '@stylistic/object-curly-spacing': [1, 'always'],
+      '@stylistic/object-property-newline': [1, { allowAllPropertiesOnSameLine: true }],
       '@stylistic/one-var-declaration-per-line': [1, 'always'],
       '@stylistic/operator-linebreak': [1, 'after', { overrides: { '?': 'before', ':': 'before', '||': 'before', '&&': 'before' } }],
       '@stylistic/padded-blocks': [1, 'never', { allowSingleLineBlocks: false }],
