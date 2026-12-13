@@ -1,6 +1,6 @@
 {
   "name": "@medanat/eslint-config-storybook",
-  "version": "10.7.1",
+  "version": "10.7.2",
   "description": "Opinionated eslint configuration",
   "private": false,
   "publishConfig": {
